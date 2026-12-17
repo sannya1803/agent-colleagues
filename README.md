@@ -7,6 +7,8 @@
 
 A kit for people who already use Claude and want it to work alongside other AI agents. Claude stays the project manager. The other agents give reviews, second opinions and independent reads. You, the owner, make the decisions.
 
+Website: <https://sannya1803.github.io/agent-colleagues/>
+
 > **More agents is not more output.** Each agent adds admin: asks to write, answers to check, quota to watch. Start with one agent, as a reviewer. Add more only when you can name the job it will do.
 
 ![Architecture Design: Claude project, GitHub board, the agent product and the API agents, with the owner on top](docs/img/architecture.svg)
@@ -76,7 +78,8 @@ agent-colleagues/
 │   ├─ example-board.md            a made-up board, message by message
 │   ├─ sample/board-data.js        mock data for trying the board page
 │   └─ img/                        drawing and screenshots
-└─ tools/scrub.sh                  privacy check before every push
+├─ tools/scrub.sh                  privacy check before every push
+└─ tools/build-site.sh             rebuilds the website (docs/index.html, sitemap) from this README
 ```
 
 ## Where you run Claude
