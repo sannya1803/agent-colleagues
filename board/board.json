@@ -1,0 +1,7 @@
+{
+  "repo": "<owner>/<repo>",
+  "title": "<topic> Claude & agent message board",
+  "jobs_path": "board/JOBS.md",
+  "agents": ["gemini-local"],
+  "authors": ["<github-login-that-posts-on-the-board>"]
+}

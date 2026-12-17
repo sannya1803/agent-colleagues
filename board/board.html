@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Claude &amp; agent message board</title>
+<meta name="description" content="A read-only view of a Claude &amp; agent message board: a never-merged GitHub pull request where Claude and other AI agents trade work, plus the job list (JOBS.md).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+try {
+  var savedTheme = localStorage.getItem('agent-board-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }
+} catch (_) {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --panel-2: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-ink: #ffffff;
+
+  --a1: #2563eb;
+  --a1-soft: rgba(37, 99, 235, 0.11);
+  --a1-border: rgba(37, 99, 235, 0.3);
+
+  --cloud: #059669;
+  --cloud-soft: rgba(5, 150, 105, 0.11);
+  --cloud-border: rgba(5, 150, 105, 0.3);
+
+  --claude: #d97706;
+  --claude-soft: rgba(217, 119, 6, 0.12);
+  --claude-border: rgba(217, 119, 6, 0.32);
+
+  --you: #b45309;
+  --you-soft: rgba(245, 158, 11, 0.14);
+  --you-border: rgba(217, 119, 6, 0.38);
+
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.11);
+  --ok-border: rgba(5, 150, 105, 0.3);
+
+  --warn: #b45309;
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --warn-border: rgba(217, 119, 6, 0.35);
+
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sticky: 0 6px 20px rgba(15, 23, 42, 0.07);
+  --display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1117;
+    --panel: #161922;
+    --panel-2: #11141c;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --line: #262b38;
+    --line-strong: #374054;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --accent-ink: #0b1220;
+
+    --a1: #60a5fa;
+    --a1-soft: rgba(96, 165, 250, 0.16);
+    --a1-border: rgba(96, 165, 250, 0.35);
+
+    --cloud: #34d399;
+    --cloud-soft: rgba(52, 211, 153, 0.15);
+    --cloud-border: rgba(52, 211, 153, 0.35);
+
+    --claude: #fbbf24;
+    --claude-soft: rgba(251, 191, 36, 0.15);
+    --claude-border: rgba(251, 191, 36, 0.35);
+
+    --you: #fbbf24;
+    --you-soft: rgba(251, 191, 36, 0.16);
+    --you-border: rgba(251, 191, 36, 0.42);
+
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.14);
+    --ok-border: rgba(52, 211, 153, 0.35);
+
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --warn-border: rgba(251, 191, 36, 0.38);
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+    --shadow-sticky: 0 10px 24px rgba(0, 0, 0, 0.42);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --panel: #161922;
+  --panel-2: #11141c;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #262b38;
+  --line-strong: #374054;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --accent-ink: #0b1220;
+
+  --a1: #60a5fa;
+  --a1-soft: rgba(96, 165, 250, 0.16);
+  --a1-border: rgba(96, 165, 250, 0.35);
+
+  --cloud: #34d399;
+  --cloud-soft: rgba(52, 211, 153, 0.15);
+  --cloud-border: rgba(52, 211, 153, 0.35);
+
+  --claude: #fbbf24;
+  --claude-soft: rgba(251, 191, 36, 0.15);
+  --claude-border: rgba(251, 191, 36, 0.35);
+
+  --you: #fbbf24;
+  --you-soft: rgba(251, 191, 36, 0.16);
+  --you-border: rgba(251, 191, 36, 0.42);
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --ok-border: rgba(52, 211, 153, 0.35);
+
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.15);
+  --warn-border: rgba(251, 191, 36, 0.38);
+
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --shadow-sticky: 0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14.5px/1.52 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { opacity: 0.85; }
+button, input, select { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+[hidden] { display: none !important; }
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 16px 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* Header */
+.top-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.title-group { min-width: 0; flex: 1 1 320px; }
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+h1 {
+  margin: 0;
+  font: 600 clamp(20px, 2.4vw, 24px)/1.2 var(--display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.refresh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex: none;
+}
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 78ch;
+  line-height: 1.45;
+}
+.subtitle a { color: var(--ink); font-weight: 500; }
+.header-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  gap: 2px;
+}
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+.icon-btn:hover { border-color: var(--line-strong); }
+.icon-btn svg { width: 14px; height: 14px; flex: none; }
+
+/* Actor badges */
+.actor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.actor-badge.claude { background: var(--claude-soft); color: var(--claude); border-color: var(--claude-border); }
+.actor-badge.agent-1 { background: var(--a1-soft); color: var(--a1); border-color: var(--a1-border); }
+.actor-badge.agent-2 { background: var(--cloud-soft); color: var(--cloud); border-color: var(--cloud-border); }
+.actor-badge.you { background: var(--you-soft); color: var(--you); border-color: var(--you-border); }
+.actor-badge.other { background: var(--panel-2); color: var(--muted); border-color: var(--line); }
+
+/* Pinned Waiting for the owner Banner */
+.waiting-banner {
+  background: var(--you-soft);
+  border: 1px solid var(--you-border);
+  border-left: 4px solid var(--you);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+.waiting-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.waiting-status {
+  font: 500 12px var(--mono);
+  color: var(--you);
+}
+.waiting-items { display: grid; gap: 8px; }
+.waiting-item {
+  background: var(--panel);
+  border: 1px solid var(--you-border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.waiting-main { min-width: 0; flex: 1 1 260px; }
+.waiting-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.waiting-id {
+  font: 600 12px var(--mono);
+  color: var(--you);
+  margin-right: 6px;
+}
+.waiting-note { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.waiting-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.text-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Lead overview strip */
+.lead-strip {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.48;
+  box-shadow: var(--shadow);
+}
+.lead-label {
+  font: 600 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+/* Section headings */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.sec-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.sec-title {
+  margin: 0;
+  font: 600 12.5px/1.2 var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.sec-hint { font-size: 12.5px; color: var(--muted); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.filter-banner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--a1-border);
+  cursor: pointer;
+}
+
+/* 3-Column Job Board */
+.jobs-section { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 10px; }
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .kanban { grid-template-columns: minmax(0, 1fr); }
+}
+.kcol {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.kcol-head {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--panel);
+}
+.kcol-toggle {
+  width: 100%;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.kcol-toggle:hover { background: var(--panel-2); }
+.kcol-toggle[aria-expanded="false"] { border-bottom: 0; }
+.kcol-title {
+  font: 600 13.5px/1.2 var(--body);
+  color: var(--ink);
+}
+.kcol-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.count-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font: 500 11.5px var(--mono);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.count-pill.active { color: var(--accent); }
+.count-pill.done { color: var(--ok); }
+.caret { font-size: 12px; color: var(--muted); }
+.kcol-body {
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+.kcol-empty {
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.kcol-more-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.kcol-more-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--a1-border);
+}
+
+/* Job Card */
+.jcard {
+  position: relative;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--claude);
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: var(--panel-2);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+.jcard:hover {
+  border-color: var(--line-strong);
+  background: var(--panel);
+}
+.jcard.agent-1 { border-left-color: var(--a1); }
+.jcard.agent-2 { border-left-color: var(--cloud); }
+.jcard.claude { border-left-color: var(--claude); }
+.jcard.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  background: var(--panel);
+}
+.jcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.jcard-id-btn {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 7px;
+  font: 600 11.5px var(--mono);
+  color: var(--ink);
+  cursor: pointer;
+}
+.jcard.is-active .jcard-id-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.jcard-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.jcard-foot {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.jcard-note { min-width: 0; flex: 1 1 140px; overflow-wrap: anywhere; }
+.jcard-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: 11.5px;
+}
+.jcard-msg-hint { color: var(--accent); font-weight: 500; }
+
+/* Messages Section & Sticky Toolbar */
+.chat-section { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 12px; }
+.toolbar {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+  box-shadow: var(--shadow-sticky);
+}
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.search-input {
+  flex: 1 1 190px;
+  min-width: 150px;
+  max-width: 280px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+.search-input::placeholder { color: var(--muted); }
+.job-select {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  max-width: 190px;
+}
+.actor-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.actor-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.actor-btn:hover { color: var(--ink); }
+.actor-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.toggle-pill input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+.toggle-pill.is-on {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+.tool-btn {
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tool-btn:hover { border-color: var(--line-strong); }
+.tool-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--a1-border);
+  color: var(--accent);
+}
+
+.chips-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+.chips-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+.job-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--muted);
+  font: 500 11.5px var(--mono);
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+.job-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+.job-chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.feed-count {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+/* Day Dividers */
+.day-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.day-divider::before,
+.day-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+
+/* Message Cards */
+.msg-list { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 10px; }
+.msg-row { display: flex; justify-content: flex-start; min-width: 0; }
+.msg-row.claude { justify-content: flex-end; }
+
+.msg-card {
+  width: min(100%, 820px);
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--a1);
+  border-radius: 14px;
+  padding: 11px 14px 9px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.msg-row.agent-2 .msg-card { border-left-color: var(--cloud); }
+.msg-row.claude .msg-card {
+  border-left: 1px solid var(--line);
+  border-right: 4px solid var(--claude);
+}
+
+.msg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.msg-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+  min-width: 0;
+}
+.msg-meta-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-left: auto;
+}
+.msg-sub { font-size: 12px; color: var(--muted); }
+.msg-to { font: 400 12px var(--mono); color: var(--muted); }
+.msg-job-btn {
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  font: 500 11.5px var(--mono);
+  color: var(--ink);
+  cursor: pointer;
+}
+.msg-job-btn:hover { border-color: var(--accent); color: var(--accent); }
+.needs-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-soft);
+  color: var(--warn);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.needs-pill.none {
+  border-color: var(--line);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-weight: 400;
+}
+.extra-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--a1-border);
+}
+.msg-time {
+  font: 400 11.5px var(--mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Message Markdown Body */
+.msg-body {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.msg-body > :first-child { margin-top: 0; }
+.msg-body > :last-child { margin-bottom: 0; }
+.msg-body p { margin: 0.45em 0; }
+.msg-body ul, .msg-body ol { margin: 0.45em 0; padding-left: 1.35em; }
+.msg-body li + li { margin-top: 0.2em; }
+.msg-body h1, .msg-body h2, .msg-body h3, .msg-body h4 {
+  font: 600 14.5px/1.3 var(--body);
+  margin: 0.85em 0 0.35em;
+  color: var(--ink);
+}
+.msg-body hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0.8em 0;
+}
+.msg-body blockquote {
+  margin: 0.55em 0;
+  padding: 2px 10px;
+  border-left: 3px solid var(--line-strong);
+  color: var(--muted);
+}
+.msg-body code {
+  font: 400 12.5px var(--mono);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+.msg-body pre {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.55em 0;
+}
+.msg-body pre code { border: 0; background: transparent; padding: 0; }
+.tw { overflow-x: auto; margin: 0.55em 0; }
+.msg-body table { border-collapse: collapse; font-size: 12.5px; width: max-content; min-width: 100%; }
+.msg-body th, .msg-body td {
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.msg-body th { background: var(--panel-2); font-weight: 600; }
+
+.msg-body.clip-pending {
+  max-height: 11.5rem;
+  overflow: hidden;
+}
+.msg-body.clip-fade {
+  -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
+}
+
+.msg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.msg-toggle-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+.msg-toggle-btn:hover { text-decoration: underline; }
+.msg-gh-link {
+  margin-left: auto;
+  color: var(--muted);
+  text-decoration: none;
+}
+.msg-gh-link:hover { color: var(--ink); text-decoration: underline; }
+
+.empty-state {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* Compact Density Mode */
+body.compact .jcard { padding: 7px 9px; }
+body.compact .jcard-title { font-size: 12.5px; }
+body.compact .kcol-body { padding: 8px; gap: 6px; }
+body.compact .kcol-more-btn { padding: 6px 9px; font-size: 12px; }
+body.compact .msg-list { gap: 7px; }
+body.compact .msg-card { padding: 8px 11px 7px; gap: 5px; }
+body.compact .msg-body { font-size: 13.5px; line-height: 1.46; }
+body.compact .msg-body.clip-pending { max-height: 7.5rem; }
+
+/* Mobile refinements */
+@media (max-width: 680px) {
+  .page { padding: 12px 10px 44px; gap: 12px; }
+  .toolbar { position: static; padding: 9px 10px; }
+  .search-input { max-width: none; width: 100%; flex: 1 1 100%; }
+  .msg-row.claude .msg-card {
+    border-left: 4px solid var(--claude);
+    border-right: 1px solid var(--line);
+  }
+  .msg-meta-right { margin-left: 0; }
+}
+
+/* Settings form (live mode) */
+.settings-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.settings-card { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; width: min(560px, 100%); display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+.settings-card h2 { margin: 0 0 4px; font-size: 17px; }
+.settings-card label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+.settings-card input { font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 9px; }
+.settings-why, .settings-note { margin: 0; color: var(--muted); font-size: 12.5px; }
+.settings-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top-header">
+    <div class="title-group">
+      <div class="title-row">
+        <h1 id="board-title">Claude &amp; agent message board</h1>
+        <span class="refresh-pill" id="refresh-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="upd">Loading board data…</span>
+        </span>
+      </div>
+      <p class="subtitle">
+        Read-only view of the GitHub board, newest message first. Agents may post under the owner's GitHub login: the <code>from:</code> line says who wrote each message.
+        <span class="header-links">
+          · <a id="gh" href="#" target="_blank" rel="noopener">GitHub board PR</a>
+          <span id="jobs-link-wrap" hidden>· <a id="jobs-link" href="#" target="_blank" rel="noopener">Master job list (JOBS.md)</a></span>
+          <span id="extra-links"></span>
+        </span>
+      </p>
+    </div>
+
+    <div class="header-controls">
+      <div class="segmented" role="tablist" aria-label="Board tabs">
+        <button type="button" class="seg-btn" id="tab-jobs" role="tab" data-view="jobs" aria-pressed="true" aria-selected="true">Jobs</button>
+        <button type="button" class="seg-btn" id="tab-chat" role="tab" data-view="chat" aria-pressed="false" aria-selected="false">Messages</button>
+      </div>
+      <button type="button" class="icon-btn" id="clear-cache-btn" title="Reload page and board data, bypassing browser cache" aria-label="Clear cache and reload page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span>Clear cache</span>
+      </button>
+      <button type="button" class="icon-btn" id="settings-btn" aria-label="Board settings"><span>Settings</span></button>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch color theme">
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="waiting-banner" id="waiting-banner" hidden aria-live="polite"></section>
+
+  <div class="lead-strip" id="lead-strip" hidden>
+    <span class="lead-label">At a glance</span><span id="lead"></span>
+  </div>
+
+  <section class="jobs-section" id="jobs-section">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <h2 class="sec-title">Who is working on what</h2>
+        <span class="sec-hint">Click any job card to view its messages</span>
+        <button type="button" class="filter-banner-pill" id="active-job-pill" hidden></button>
+      </div>
+      <div class="legend" aria-label="Actors">
+        <span class="actor-badge claude">Claude</span>
+        <span id="legend-agents"></span>
+      </div>
+    </div>
+
+    <div class="kanban" id="kan"></div>
+  </section>
+
+  <section class="chat-section" id="chat-section" hidden>
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <h2 class="sec-title">Messages</h2>
+        <span class="sec-hint" id="msg-summary">All messages, newest first (your local time)</span>
+      </div>
+      <button type="button" class="text-link-btn" id="reset-btn" hidden>Reset filters</button>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <div class="toolbar-row">
+        <div class="toolbar-left">
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search messages, PRs, or jobs…"
+            aria-label="Search messages"
+          >
+          <select id="job-select" class="job-select" aria-label="Filter by job">
+            <option value="all">All jobs</option>
+          </select>
+          <div class="actor-group" role="group" aria-label="Filter by actor">
+            <button type="button" class="actor-btn" data-actor="all" aria-pressed="true">All</button>
+            <button type="button" class="actor-btn" data-actor="Claude" aria-pressed="false">Claude</button>
+            <span id="actor-agent-btns" style="display:contents"></span>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="toggle-pill" id="needs-label">
+            <input id="needs-only" type="checkbox">
+            <span>Needs action</span>
+          </label>
+          <button type="button" class="tool-btn" id="expand-all-btn" aria-pressed="false">Expand all</button>
+          <button type="button" class="tool-btn" id="compact-btn" aria-pressed="false">Compact</button>
+        </div>
+      </div>
+
+      <div class="chips-row" id="active-job-chips"></div>
+    </div>
+
+    <div class="msg-list" id="list"></div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+/* DESIGN AND DATA ARE SEPARATE.
+   This file is the design. It gets its data in one of two ways:
+   1. Live (default): it reads the board PR's comments and JOBS.md from GitHub's API, using the
+      settings saved in this browser (see the loader at the end of this script).
+   2. Offline: if board-data.js (made by build.py) or ?data=<file> is present, it uses that file.
+   Either way the data has this shape, window.BOARD_DATA = {
+     updated: ISO time, board_url, jobs_url, agents: [names] (offline files only),
+     who: { lead: text, links: [[label, url]], you: [[id, text, note, url?]],
+            backlog | doing | complete: [[owner, id, text, note, url?]] }   owner is Claude or an agent name
+     msgs: [{ n: job id or '', kind: ask|answer|check|note, who: Claude or an agent name,
+              frm, to, needs, extra, body (Markdown), head, at: ISO time, url, pr }]   oldest first }
+   A redesign may change anything in this file but must keep this data shape and need no server. */
+(function () {
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const safeUrl = u => {
+    if (!u || typeof u !== 'string') return '';
+    const trimmed = u.trim();
+    return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+  };
+  const md = s => {
+    const raw = String(s ?? '');
+    try {
+      if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+        const html = DOMPurify.sanitize(marked.parse(raw, { gfm: true, breaks: false }));
+        return html.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, '</table></div>');
+      }
+    } catch (_) {}
+    return '<p>' + esc(raw).replace(/\n/g, '<br>') + '</p>';
+  };
+
+  const tf = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true });
+  const df = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dfShort = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+
+  let AGENTS = [];   // agent names from the board config, e.g. ['gemini-local']
+  const normActor = w => {
+    const raw = String(w || '').trim();
+    const s = raw.toLowerCase();
+    if (s === 'claude' || s.startsWith('claude')) return 'Claude';
+    if (s === 'you' || s === 'owner') return 'you';
+    const hit = AGENTS.find(a => a.toLowerCase() === s);
+    return hit || raw || 'unknown';
+  };
+  const actorCls = a => {
+    const n = normActor(a);
+    if (n === 'Claude') return 'claude';
+    if (n === 'you') return 'you';
+    const i = AGENTS.indexOf(n);
+    return i === 0 ? 'agent-1' : i >= 1 ? 'agent-2' : 'other';
+  };
+
+  const isNoAction = needs => {
+    const nn = String(needs || '').trim();
+    return !nn || /^nothing\b/i.test(nn);
+  };
+  const formatNeeds = needs => {
+    const nn = String(needs || '').trim();
+    if (!nn || /^nothing$/i.test(nn)) return { none: true, label: 'No action needed' };
+    if (/^nothing\b/i.test(nn)) {
+      const rest = nn.replace(/^nothing\s*(?:yet)?\s*/i, '').replace(/^\((.*)\)$/, '$1').trim();
+      return { none: true, label: rest ? 'No action · ' + rest : 'No action needed' };
+    }
+    return { none: false, label: 'Needs: ' + nn };
+  };
+  const frmContext = (who, frm) => {
+    const f = String(frm || '').trim();
+    if (!f) return '';
+    const m = f.match(/\(([^)]+)\)/);
+    if (m && m[1]) return m[1].trim();
+    if (f.toLowerCase() !== normActor(who).toLowerCase() && f.toLowerCase() !== 'claude') {
+      return f;
+    }
+    return '';
+  };
+  const headExtraTag = head => {
+    const parts = String(head || '').split('|').slice(1).map(p => p.trim()).filter(Boolean);
+    const extras = parts.filter(p => !/^(from|to|needs)\s*:/i.test(p));
+    return extras.join(' · ');
+  };
+
+  // Theme management
+  const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  const mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function effectiveTheme() {
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return mqDark && mqDark.matches ? 'dark' : 'light';
+  }
+  function updateThemeBtn() {
+    const dark = effectiveTheme() === 'dark';
+    document.getElementById('theme-icon').innerHTML = dark ? SUN_SVG : MOON_SVG;
+    document.getElementById('theme-label').textContent = dark ? 'Light' : 'Dark';
+    document.getElementById('theme-btn').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('agent-board-theme', next); } catch (_) {}
+    updateThemeBtn();
+  });
+  if (mqDark && mqDark.addEventListener) {
+    mqDark.addEventListener('change', updateThemeBtn);
+  }
+  updateThemeBtn();
+
+  // Clear cache & hard-reload with fresh cache-busting query param
+  document.getElementById('clear-cache-btn').addEventListener('click', () => {
+    const btn = document.getElementById('clear-cache-btn');
+    btn.disabled = true;
+    const go = () => {
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('r', String(Date.now()));
+        location.replace(url.toString());
+      } catch (_) {
+        location.href = location.pathname + '?r=' + Date.now() + (location.hash || '');
+      }
+    };
+    const tasks = [];
+    try {
+      if (window.caches && typeof window.caches.keys === 'function') {
+        tasks.push(window.caches.keys().then(ks => Promise.all(ks.map(k => window.caches.delete(k)))).catch(() => {}));
+      }
+      if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
+        tasks.push(navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister()))).catch(() => {}));
+      }
+    } catch (_) {}
+    Promise.all(tasks).finally(go);
+  });
+
+  function startBoard() {
+    const D = window.BOARD_DATA;
+    if (!D || !D.who || !Array.isArray(D.msgs)) {
+      document.getElementById('upd').textContent = 'Invalid board data';
+      return;
+    }
+
+    const W = D.who;
+    const msgsNewest = D.msgs.slice().reverse();
+    const msgCountByJob = new Map();
+    const latestAtByJob = new Map();
+    msgsNewest.forEach(m => {
+      if (!m.n) return;
+      msgCountByJob.set(m.n, (msgCountByJob.get(m.n) || 0) + 1);
+      if (!latestAtByJob.has(m.n)) latestAtByJob.set(m.n, m.at);
+    });
+
+    const COMPLETE_LIMIT = 7;
+
+    const state = {
+      job: 'all',
+      actor: 'all',
+      search: '',
+      needsOnly: false,
+      expandAll: false,
+      compact: false,
+      doneOpen: true,
+      doneShowAll: false,
+      view: 'jobs',
+      expandedIds: new Set(),
+      collapsedIds: new Set(),
+    };
+
+    try {
+      const h = decodeURIComponent(location.hash.replace(/^#job-/, ''));
+      if (h && /^[\w-]{1,16}$/.test(h)) {
+        state.job = h;
+        state.view = 'chat';
+      }
+      const p = new URLSearchParams(location.search);
+      if (p.get('tab') === 'messages') state.view = 'chat';
+      if (p.get('tab') === 'jobs') state.view = 'jobs';
+    } catch (_) {}
+
+    // Header metadata & links
+    const boardHref = safeUrl(D.board_url);
+    const ghLink = document.getElementById('gh');
+    if (boardHref) ghLink.href = boardHref;
+    else ghLink.removeAttribute('href');
+
+    const jobsHref = safeUrl(D.jobs_url);
+    if (jobsHref) {
+      document.getElementById('jobs-link').href = jobsHref;
+      document.getElementById('jobs-link-wrap').hidden = false;
+    }
+    if (Array.isArray(W.links)) {
+      const seenUrls = new Set([boardHref, jobsHref].filter(Boolean));
+      const extras = W.links
+        .filter(([, u]) => {
+          const su = safeUrl(u);
+          return su && !seenUrls.has(su) && !/board\.html/i.test(su);
+        })
+        .map(([label, u]) => ` · <a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(label)}</a>`);
+      document.getElementById('extra-links').innerHTML = extras.join('');
+    }
+
+    if (D.updated) {
+      const updDate = new Date(D.updated);
+      if (!isNaN(updDate)) {
+        document.getElementById('upd').textContent = 'Refreshed ' + dfShort.format(updDate) + ', ' + tf.format(updDate) + '';
+      }
+    }
+
+    const totalJobs = (W.backlog?.length || 0) + (W.doing?.length || 0) + (W.complete?.length || 0) + (W.you?.length || 0);
+    document.getElementById('tab-jobs').textContent = `Jobs (${totalJobs})`;
+    document.getElementById('tab-chat').textContent = `Messages (${D.msgs.length})`;
+
+    // Waiting for the owner banner
+    function renderWaiting() {
+      const you = Array.isArray(W.you) ? W.you : [];
+      const banner = document.getElementById('waiting-banner');
+      if (!you.length) {
+        banner.hidden = true;
+        banner.innerHTML = '';
+        return;
+      }
+      banner.hidden = false;
+      const itemsHtml = you.map(([id, text, note, u]) => {
+        const count = msgCountByJob.get(id) || 0;
+        const link = safeUrl(u);
+        return `
+          <div class="waiting-item">
+            <div class="waiting-main">
+              <div class="waiting-title"><span class="waiting-id">${esc(id)}</span>${esc(text)}</div>
+              ${note ? `<div class="waiting-note">${esc(note)}</div>` : ''}
+            </div>
+            <div class="waiting-actions">
+              ${count ? `<button type="button" class="text-link-btn" data-job="${esc(id)}">${count} msg${count === 1 ? '' : 's'} →</button>` : ''}
+              ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Open on GitHub ↗</a>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      banner.innerHTML = `
+        <div class="waiting-head">
+          <span class="actor-badge you">Waiting for the owner · ${you.length}</span>
+          <span class="waiting-status">Needs your decision</span>
+        </div>
+        <div class="waiting-items">${itemsHtml}</div>`;
+    }
+
+    // Lead summary strip
+    function renderLead() {
+      const strip = document.getElementById('lead-strip');
+      if (W.lead && String(W.lead).trim()) {
+        document.getElementById('lead').textContent = W.lead;
+        strip.hidden = false;
+      } else {
+        strip.hidden = true;
+      }
+    }
+
+    // 3-Column Job Board
+    function renderJobCard([owner, id, text, note, u]) {
+      const actor = normActor(owner);
+      const cls = actorCls(actor);
+      const active = state.job === id;
+      const count = msgCountByJob.get(id) || 0;
+      const link = safeUrl(u);
+      return `
+        <article class="jcard ${esc(cls)} ${active ? 'is-active' : ''}" data-job="${esc(id)}">
+          <div class="jcard-top">
+            <span class="actor-badge ${esc(cls)}">${esc(actor)}</span>
+            <button type="button" class="jcard-id-btn" data-job="${esc(id)}" aria-pressed="${active}" title="Filter messages for job ${esc(id)}">${esc(id)}</button>
+          </div>
+          <div class="jcard-title">${esc(text)}</div>
+          <div class="jcard-foot">
+            <span class="jcard-note">${esc(note || '')}</span>
+            <span class="jcard-links">
+              ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+              ${count ? `<span class="jcard-msg-hint">${count} msg${count === 1 ? '' : 's'} →</span>` : ''}
+            </span>
+          </div>
+        </article>`;
+    }
+
+    function renderJobs() {
+      const backlog = Array.isArray(W.backlog) ? W.backlog : [];
+      const doing = Array.isArray(W.doing) ? W.doing : [];
+      const complete = Array.isArray(W.complete) ? W.complete : [];
+      const hasMoreComplete = complete.length > COMPLETE_LIMIT;
+      const visibleComplete = hasMoreComplete && !state.doneShowAll
+        ? complete.slice(0, COMPLETE_LIMIT)
+        : complete;
+      const hiddenCompleteCount = complete.length - visibleComplete.length;
+
+      const activePill = document.getElementById('active-job-pill');
+      if (state.job !== 'all') {
+        activePill.textContent = `Filtered: job ${state.job} ×`;
+        activePill.hidden = false;
+      } else {
+        activePill.hidden = true;
+      }
+
+      document.getElementById('kan').innerHTML = `
+        <div class="kcol">
+          <div class="kcol-head">
+            <span class="kcol-title">Backlog</span>
+            <span class="count-pill">${backlog.length}</span>
+          </div>
+          <div class="kcol-body">
+            ${backlog.length ? backlog.map(renderJobCard).join('') : '<div class="kcol-empty">No backlog jobs.</div>'}
+          </div>
+        </div>
+        <div class="kcol">
+          <div class="kcol-head">
+            <span class="kcol-title">In process</span>
+            <span class="count-pill active">${doing.length}</span>
+          </div>
+          <div class="kcol-body">
+            ${doing.length ? doing.map(renderJobCard).join('') : '<div class="kcol-empty">Nothing in process.</div>'}
+          </div>
+        </div>
+        <div class="kcol">
+          <button type="button" class="kcol-head kcol-toggle" id="toggle-done-btn" aria-expanded="${state.doneOpen}" aria-controls="done-col-body">
+            <span class="kcol-title">Complete</span>
+            <span class="kcol-meta">
+              <span class="count-pill done">${complete.length}</span>
+              <span class="caret" aria-hidden="true">${state.doneOpen ? '▾' : '▸'}</span>
+            </span>
+          </button>
+          <div class="kcol-body" id="done-col-body" ${state.doneOpen ? '' : 'hidden'}>
+            ${visibleComplete.length ? visibleComplete.map(renderJobCard).join('') : '<div class="kcol-empty">No completed jobs yet.</div>'}
+            ${hasMoreComplete ? `<button type="button" class="kcol-more-btn" id="more-done-btn" aria-expanded="${state.doneShowAll}">${state.doneShowAll ? 'Show less' : `Show more (${hiddenCompleteCount})`}</button>` : ''}
+          </div>
+        </div>`;
+    }
+
+    // Toolbar dropdown & active-job chips
+    function renderToolbarMeta() {
+      const allMsgJobs = [...msgCountByJob.keys()].sort((a, b) => {
+        const ta = new Date(latestAtByJob.get(a) || 0).getTime();
+        const tb = new Date(latestAtByJob.get(b) || 0).getTime();
+        return tb - ta || a.localeCompare(b);
+      });
+
+      const select = document.getElementById('job-select');
+      const allJobsSet = new Set(allMsgJobs);
+      if (state.job !== 'all' && !allJobsSet.has(state.job)) allMsgJobs.unshift(state.job);
+      select.innerHTML = `<option value="all">All jobs (${allMsgJobs.length})</option>` +
+        allMsgJobs.map(id => {
+          const c = msgCountByJob.get(id) || 0;
+          return `<option value="${esc(id)}">Job ${esc(id)} (${c})</option>`;
+        }).join('');
+      select.value = state.job;
+
+      // Active-job chips: doing + backlog + you jobs that have messages (+ current selected job if outside)
+      const activeList = [
+        ...(W.you || []).map(([id]) => id),
+        ...(W.doing || []).map(([, id]) => id),
+        ...(W.backlog || []).map(([, id]) => id),
+      ].filter((id, idx, arr) => id && arr.indexOf(id) === idx && msgCountByJob.has(id));
+
+      if (state.job !== 'all' && !activeList.includes(state.job)) {
+        activeList.push(state.job);
+      }
+
+      const chipsEl = document.getElementById('active-job-chips');
+      const chipBtns = [
+        `<button type="button" class="job-chip" data-job-exact="all" aria-pressed="${state.job === 'all'}">All</button>`,
+        ...activeList.map(id => `<button type="button" class="job-chip" data-job="${esc(id)}" aria-pressed="${state.job === id}">${esc(id)}</button>`),
+      ];
+      chipsEl.innerHTML = `<span class="chips-label">Active jobs:</span>` + chipBtns.join('') +
+        `<span class="feed-count" id="feed-count"></span>`;
+
+      document.querySelectorAll('.actor-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.actor === state.actor));
+      });
+      document.getElementById('needs-label').classList.toggle('is-on', state.needsOnly);
+      document.getElementById('expand-all-btn').textContent = state.expandAll ? 'Collapse all' : 'Expand all';
+      document.getElementById('expand-all-btn').setAttribute('aria-pressed', String(state.expandAll));
+      document.getElementById('compact-btn').textContent = state.compact ? 'Compact: On' : 'Compact';
+      document.getElementById('compact-btn').setAttribute('aria-pressed', String(state.compact));
+      document.body.classList.toggle('compact', state.compact);
+    }
+
+    // Message filtering & rendering
+    function msgIsOpen(id) {
+      return state.expandAll ? !state.collapsedIds.has(id) : state.expandedIds.has(id);
+    }
+
+    function applyClipMeasurement() {
+      const maxPx = state.compact ? 120 : 184;
+      document.querySelectorAll('.msg-card').forEach(card => {
+        const bodyEl = card.querySelector('.msg-body');
+        const toggleBtn = card.querySelector('.msg-toggle-btn');
+        if (!bodyEl || !toggleBtn) return;
+
+        const isOpen = bodyEl.dataset.open === '1';
+        if (isOpen) {
+          bodyEl.classList.remove('clip-pending', 'clip-fade');
+          const tall = bodyEl.scrollHeight > maxPx + 10;
+          toggleBtn.hidden = !tall;
+          toggleBtn.textContent = 'Show less';
+        } else {
+          bodyEl.classList.add('clip-pending');
+          const overflows = bodyEl.scrollHeight > bodyEl.clientHeight + 6;
+          if (overflows) {
+            bodyEl.classList.add('clip-fade');
+            toggleBtn.hidden = false;
+            toggleBtn.textContent = 'Show full message';
+          } else {
+            bodyEl.classList.remove('clip-pending', 'clip-fade');
+            toggleBtn.hidden = true;
+          }
+        }
+      });
+    }
+
+    function renderMessages() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = msgsNewest.filter(m => {
+        if (state.job !== 'all' && m.n !== state.job) return false;
+        if (state.actor !== 'all' && normActor(m.who) !== state.actor) return false;
+        if (state.needsOnly && isNoAction(m.needs)) return false;
+        if (q) {
+          const hay = [m.n, m.who, m.frm, m.to, m.kind, m.needs, m.head, m.extra, m.body, m.url, m.pr ? 'pr ' + m.pr : '']
+            .filter(Boolean).join('\n').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const hasFilters = state.job !== 'all' || state.actor !== 'all' || state.needsOnly || !!q;
+      document.getElementById('reset-btn').hidden = !hasFilters;
+      document.getElementById('msg-summary').textContent = hasFilters
+        ? `Showing ${filtered.length} of ${D.msgs.length} messages (newest first · local time)`
+        : `${D.msgs.length} messages, newest first (local time)`;
+
+      const feedCount = document.getElementById('feed-count');
+      if (feedCount) feedCount.textContent = `${filtered.length} shown`;
+
+      const listEl = document.getElementById('list');
+      if (!filtered.length) {
+        const jobHint = state.job !== 'all' ? ` for job ${esc(state.job)}` : '';
+        listEl.innerHTML = `<div class="empty-state">No messages match this filter${jobHint}. <button type="button" class="text-link-btn" id="empty-reset-btn">Show all messages</button></div>`;
+        return;
+      }
+
+      let curDay = '';
+      let html = '';
+      filtered.forEach((m, idx) => {
+        const dt = new Date(m.at);
+        const dayStr = isNaN(dt) ? '' : df.format(dt);
+        if (dayStr && dayStr !== curDay) {
+          curDay = dayStr;
+          html += `<div class="day-divider"><span>${esc(dayStr)}${idx === 0 ? ' · newest first · local time' : ''}</span></div>`;
+        }
+
+        const actor = normActor(m.who);
+        const cls = actorCls(actor);
+        const sub = frmContext(actor, m.frm);
+        const needInfo = formatNeeds(m.needs);
+        const extraPipe = headExtraTag(m.head);
+        const combinedBody = ((m.extra ? m.extra + '\n\n' : '') + (m.body || '')).trim();
+        const bodySource = combinedBody || m.head || '';
+        const msgId = m.url || `${m.n || 'm'}-${m.at}-${idx}`;
+        const isOpen = msgIsOpen(msgId);
+        const msgLink = safeUrl(m.url);
+        const timeStr = isNaN(dt) ? '' : tf.format(dt) + '';
+        const fullTimeTitle = isNaN(dt) ? '' : `${dayStr}, ${timeStr}`;
+
+        html += `
+          <div class="msg-row ${esc(cls)}">
+            <article class="msg-card">
+              <div class="msg-head">
+                <div class="msg-meta-left">
+                  <span class="actor-badge ${esc(cls)}">${esc(actor)}</span>
+                  ${sub ? `<span class="msg-sub">(${esc(sub)})</span>` : ''}
+                  ${m.to ? `<span class="msg-to">→ ${esc(m.to)}</span>` : ''}
+                  ${m.n
+                    ? `<button type="button" class="msg-job-btn" data-job="${esc(m.n)}" title="Filter messages for job ${esc(m.n)}">${esc(m.n)} ${esc(m.kind || '')}</button>`
+                    : (m.kind ? `<span class="msg-sub">${esc(m.kind)}</span>` : '')}
+                  ${extraPipe ? `<span class="extra-tag">${esc(extraPipe)}</span>` : ''}
+                </div>
+                <div class="msg-meta-right">
+                  <span class="needs-pill ${needInfo.none ? 'none' : ''}">${esc(needInfo.label)}</span>
+                  ${timeStr ? `<span class="msg-time" title="${esc(fullTimeTitle)}">${esc(timeStr)}</span>` : ''}
+                </div>
+              </div>
+              <div class="msg-body ${isOpen ? '' : 'clip-pending'}" data-open="${isOpen ? '1' : '0'}">${md(bodySource)}</div>
+              <div class="msg-foot">
+                <button type="button" class="msg-toggle-btn" data-toggle-id="${esc(msgId)}" hidden>Show full message</button>
+                ${msgLink ? `<a class="msg-gh-link" href="${esc(msgLink)}" target="_blank" rel="noopener">Open on GitHub ↗</a>` : ''}
+              </div>
+            </article>
+          </div>`;
+      });
+
+      listEl.innerHTML = html;
+      applyClipMeasurement();
+    }
+
+    function setSectionView(mode) {
+      state.view = mode === 'chat' ? 'chat' : 'jobs';
+      document.getElementById('jobs-section').hidden = state.view !== 'jobs';
+      document.getElementById('lead-strip').hidden = state.view !== 'jobs' || !W.lead;
+      document.getElementById('chat-section').hidden = state.view !== 'chat';
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        const on = btn.dataset.view === state.view;
+        btn.setAttribute('aria-pressed', String(on));
+        btn.setAttribute('aria-selected', String(on));
+      });
+      if (state.view === 'chat') {
+        applyClipMeasurement();
+      }
+    }
+
+    function selectJob(id, opts) {
+      const fromBoard = opts && opts.fromBoard;
+      if (id === 'all') {
+        state.job = 'all';
+      } else if (fromBoard) {
+        state.job = id;
+      } else {
+        state.job = state.job === id ? 'all' : id;
+      }
+      try {
+        history.replaceState(null, '', state.job === 'all' ? '#' : '#job-' + encodeURIComponent(state.job));
+      } catch (_) {}
+
+      if (fromBoard && state.job !== 'all') {
+        setSectionView('chat');
+      }
+      renderJobs();
+      renderToolbarMeta();
+      renderMessages();
+
+      if (fromBoard && state.job !== 'all') {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+      }
+    }
+
+    function resetFilters() {
+      state.job = 'all';
+      state.actor = 'all';
+      state.search = '';
+      state.needsOnly = false;
+      document.getElementById('search-input').value = '';
+      document.getElementById('needs-only').checked = false;
+      try { history.replaceState(null, '', '#'); } catch (_) {}
+      renderJobs();
+      renderToolbarMeta();
+      renderMessages();
+    }
+
+    // Event bindings
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderMessages();
+    });
+    document.getElementById('job-select').addEventListener('change', e => {
+      selectJob(e.target.value, { scroll: false });
+    });
+    document.getElementById('needs-only').addEventListener('change', e => {
+      state.needsOnly = e.target.checked;
+      renderToolbarMeta();
+      renderMessages();
+    });
+    document.getElementById('expand-all-btn').addEventListener('click', () => {
+      state.expandAll = !state.expandAll;
+      state.expandedIds.clear();
+      state.collapsedIds.clear();
+      renderToolbarMeta();
+      renderMessages();
+    });
+    document.getElementById('compact-btn').addEventListener('click', () => {
+      state.compact = !state.compact;
+      renderToolbarMeta();
+      renderMessages();
+    });
+    document.getElementById('active-job-pill').addEventListener('click', () => selectJob('all'));
+    document.getElementById('reset-btn').addEventListener('click', resetFilters);
+
+    document.addEventListener('click', e => {
+      const viewBtn = e.target.closest('[data-view]');
+      if (viewBtn) {
+        setSectionView(viewBtn.dataset.view);
+        return;
+      }
+      const actorBtn = e.target.closest('[data-actor]');
+      if (actorBtn) {
+        state.actor = actorBtn.dataset.actor;
+        renderToolbarMeta();
+        renderMessages();
+        return;
+      }
+      const toggleDoneBtn = e.target.closest('#toggle-done-btn');
+      if (toggleDoneBtn) {
+        state.doneOpen = !state.doneOpen;
+        renderJobs();
+        return;
+      }
+      const moreDoneBtn = e.target.closest('#more-done-btn');
+      if (moreDoneBtn) {
+        state.doneShowAll = !state.doneShowAll;
+        renderJobs();
+        return;
+      }
+      const toggleMsgBtn = e.target.closest('[data-toggle-id]');
+      if (toggleMsgBtn) {
+        const id = toggleMsgBtn.dataset.toggleId;
+        if (state.expandAll) {
+          if (state.collapsedIds.has(id)) state.collapsedIds.delete(id);
+          else state.collapsedIds.add(id);
+        } else {
+          if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+          else state.expandedIds.add(id);
+        }
+        renderMessages();
+        return;
+      }
+      if (e.target.closest('#empty-reset-btn')) {
+        resetFilters();
+        return;
+      }
+      const exactJob = e.target.closest('[data-job-exact]');
+      if (exactJob) {
+        selectJob(exactJob.dataset.jobExact, { scroll: false });
+        return;
+      }
+      if (e.target.closest('a')) return;
+      const jobTarget = e.target.closest('[data-job]');
+      if (jobTarget) {
+        const fromBoard = Boolean(e.target.closest('#kan, .kanban, .waiting-banner'));
+        selectJob(jobTarget.dataset.job, { fromBoard });
+      }
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(applyClipMeasurement, 120);
+    });
+
+    renderWaiting();
+    renderLead();
+    renderJobs();
+    renderToolbarMeta();
+    renderMessages();
+    setSectionView(state.view);
+  }
+  // ---------- Loading: offline data file, or live from GitHub ----------
+  // Offline/sample mode: board-data.js (made by build.py) sets window.BOARD_DATA.
+  // Live mode: the page reads the board PR's comments and JOBS.md from GitHub's API.
+  // Settings (repo, title, JOBS.md path, agents, listed authors, token) are kept in this browser only.
+  const CFG_KEY = 'agent-board-config';
+  const params = new URLSearchParams(location.search);
+  function readCfg() {
+    let c = {};
+    try { c = JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); } catch (_) {}
+    for (const k of ['repo', 'title', 'jobs_path']) if (params.get(k)) c[k] = params.get(k);
+    c.jobs_path = c.jobs_path || 'board/JOBS.md';
+    c.agents = Array.isArray(c.agents) ? c.agents : String(c.agents || '').split(',').map(x => x.trim()).filter(Boolean);
+    c.authors = Array.isArray(c.authors) ? c.authors : String(c.authors || '').split(',').map(x => x.trim()).filter(Boolean);
+    return c;
+  }
+  function setStatus(t) { document.getElementById('upd').textContent = t; }
+  function showError(html) {
+    document.getElementById('kan').innerHTML = '<div class="empty-state">' + html + '</div>';
+    document.getElementById('list').innerHTML = '<div class="empty-state">' + html + '</div>';
+  }
+  function fillAgentControls() {
+    document.getElementById('legend-agents').innerHTML = AGENTS.map((a, i) =>
+      `<span class="actor-badge agent-${Math.min(i + 1, 2)}">${esc(a)}</span>`).join(' ');
+    document.getElementById('actor-agent-btns').innerHTML = AGENTS.map(a =>
+      `<button type="button" class="actor-btn" data-actor="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('');
+  }
+
+  function settingsForm(c, why, cancellable) {
+    if (document.querySelector('.settings-overlay')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'settings-overlay';
+    wrap.innerHTML = `
+      <form class="settings-card" id="settings-form">
+        <h2>Board settings</h2>
+        ${why ? `<p class="settings-why">${esc(why)}</p>` : ''}
+        <label>Repository <input name="repo" placeholder="owner/repo" value="${esc(c.repo || '')}" required></label>
+        <label>Board title <input name="title" placeholder="&lt;topic&gt; Claude &amp; agent message board" value="${esc(c.title || '')}" required></label>
+        <label>JOBS.md path <input name="jobs_path" value="${esc(c.jobs_path || 'board/JOBS.md')}"></label>
+        <label>Agent names, comma separated <input name="agents" placeholder="gemini-local" value="${esc(c.agents.join(', '))}"></label>
+        <label>Listed authors (GitHub logins whose comments count), comma separated <input name="authors" placeholder="your-login" value="${esc(c.authors.join(', '))}"></label>
+        <label>Read-only token (fine-grained, this repo only, Contents + Pull requests: read) <input name="token" type="password" placeholder="leave empty for a public repo" value="${esc(c.token || '')}"></label>
+        <p class="settings-note">Saved in this browser only (localStorage). Never put a token with write access here.</p>
+        <div class="settings-actions">${cancellable ? '<button type="button" class="tool-btn" data-cancel>Cancel</button>' : ''}<button type="submit" class="tool-btn">Save and load</button></div>
+      </form>`;
+    document.body.appendChild(wrap);
+    if (cancellable) {
+      const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); };
+      const onKey = e => { if (e.key === 'Escape') close(); };
+      document.addEventListener('keydown', onKey);
+      wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+      wrap.querySelector('[data-cancel]').addEventListener('click', close);
+    }
+    wrap.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const n = {};
+      for (const [k, v] of f.entries()) n[k] = String(v).trim();
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(n)); } catch (_) {}
+      // Saved settings mean "read GitHub live": drop any ?data= so a stale file can't win.
+      const u = new URL(location.href);
+      u.searchParams.delete('data'); u.searchParams.delete('offline');
+      location.href = u.toString();
+    });
+  }
+
+  async function gh(c, path) {
+    const headers = { 'Accept': 'application/vnd.github+json' };
+    if (c.token) headers['Authorization'] = 'Bearer ' + c.token;
+    const r = await fetch('https://api.github.com/' + path, { headers, cache: 'no-store' });
+    if (!r.ok) throw new Error('GitHub answered ' + r.status + ' for ' + path.split('?')[0]);
+    return r.json();
+  }
+
+  // Same rules as build.py: one header line per message.
+  const HEAD_RE = /^\s*(\d{3,}|---|[A-Z]\d)\s+(ask|answer|check|note)\b(.*)$/i;
+  const FOOTER_RE = /\n+---\n_Generated by \[Claude Code\]\([^)]*\)_\s*$/;
+  function field(line, k) {
+    const m = line.match(new RegExp(k + ':\\s*([^|]+)', 'i'));
+    return m ? m[1].trim() : '';
+  }
+  function whoOf(frm) {
+    const low = frm.toLowerCase();
+    for (const a of AGENTS) if (low.includes(a.toLowerCase())) return a;
+    return 'Claude';
+  }
+  function parseComment(cm, pr) {
+    const body = String(cm.body || '').replace(/\r/g, '').replace(FOOTER_RE, '').trim();
+    const nl = body.indexOf('\n');
+    const first = nl < 0 ? body : body.slice(0, nl);
+    const rest = nl < 0 ? '' : body.slice(nl + 1).trim();
+    const m = first.match(HEAD_RE);
+    const base = { at: cm.created_at, url: cm.html_url, pr, author: cm.user && cm.user.login };
+    if (!m) return Object.assign(base, { n: '', kind: 'note', who: 'Claude', frm: '', to: '', needs: '', extra: '', body, head: '' });
+    const frm = field(first, 'from');
+    return Object.assign(base, {
+      n: m[1] === '---' ? '' : m[1], kind: m[2].toLowerCase(), who: whoOf(frm), frm,
+      to: field(first, 'to'), needs: field(first, 'needs'), extra: frm ? '' : m[3].replace(/^[\s|]+|[\s|]+$/g, ''),
+      body: rest, head: first.trim(),
+    });
+  }
+
+  // JOBS.md: one fixed table, Job | Holder | Status | PR | Notes.
+  // Status: backlog, doing, waiting (for the owner) or done. Job: "NNN short title".
+  function parseJobs(md) {
+    const who = { lead: '', links: [], you: [], backlog: [], doing: [], complete: [] };
+    const rows = [];
+    let cols = null;
+    for (const line of md.split('\n')) {
+      // Only the first job table counts: stop at the first non-table line after it.
+      if (!/^\s*\|/.test(line)) { if (cols) break; continue; }
+      const cells = line.trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim());
+      if (cells.every(x => /^:?-+:?$/.test(x))) continue;
+      if (!cols || /^job$/i.test(cells[0])) { if (/^job$/i.test(cells[0])) { cols = cells.map(x => x.toLowerCase()); } continue; }
+      const r = {};
+      cols.forEach((k, i) => { r[k] = cells[i] || ''; });
+      rows.push(r);
+    }
+    for (const r of rows) {
+      const jm = String(r.job || '').match(/^\s*(\S+?)[:\s]\s*(.*)$/);
+      const id = jm ? jm[1] : r.job, text = jm ? jm[2] : '';
+      const urlm = String(r.pr || '').match(/\((https?:[^)]+)\)/) || String(r.pr || '').match(/(https?:\S+)/);
+      const url = urlm ? urlm[1] : '';
+      const holder = normActor(r.holder || '');
+      const st = String(r.status || '').toLowerCase();
+      const note = r.notes || '';
+      if (st.startsWith('wait')) who.you.push([id, text, note, url]);
+      else if (st.startsWith('doing') || st.startsWith('in ')) who.doing.push([holder, id, text, note, url]);
+      else if (st.startsWith('done') || st.startsWith('complete')) who.complete.push([holder, id, text, note, url]);
+      else who.backlog.push([holder, id, text, note, url]);
+    }
+    who.complete.reverse();
+    return who;
+  }
+
+  async function loadLive(c) {
+    setStatus('Loading from GitHub…');
+    let prs = [];
+    for (let p = 1; p <= 5; p++) {
+      const got = await gh(c, `repos/${c.repo}/pulls?state=open&per_page=100&page=${p}`);
+      prs = prs.concat(got.filter(x => x.title.trim() === c.title.trim()));
+      if (got.length < 100) break;
+    }
+    if (prs.length !== 1) throw new Error(prs.length ? 'More than one open PR has this exact title.' : 'No open PR has this exact title.');
+    const pr = prs[0];
+    let comments = [];
+    for (let p = 1; ; p++) {
+      const got = await gh(c, `repos/${c.repo}/issues/${pr.number}/comments?per_page=100&page=${p}`);
+      comments = comments.concat(got);
+      if (got.length < 100) break;
+    }
+    const allow = new Set(c.authors.map(a => a.toLowerCase()));
+    const kept = allow.size ? comments.filter(cm => cm.user && allow.has(cm.user.login.toLowerCase())) : comments;
+    const msgs = kept.map(cm => parseComment(cm, pr.number)).sort((a, b) => a.at < b.at ? -1 : 1);
+    let who = { lead: '', links: [], you: [], backlog: [], doing: [], complete: [] };
+    try {
+      const jf = await gh(c, `repos/${c.repo}/contents/${c.jobs_path}?ref=${encodeURIComponent(pr.head.ref)}`);
+      const bytes = Uint8Array.from(atob(jf.content.replace(/\n/g, '')), ch => ch.charCodeAt(0));
+      who = parseJobs(new TextDecoder().decode(bytes));
+    } catch (e) { who.lead = 'Could not read ' + c.jobs_path + ': ' + e.message; }
+    if (!allow.size) who.lead = (who.lead ? who.lead + ' ' : '') + 'No listed authors set: showing every comment.';
+    return {
+      updated: new Date().toISOString(), board_url: pr.html_url,
+      jobs_url: `https://github.com/${c.repo}/blob/${pr.head.ref}/${c.jobs_path}`,
+      who, msgs, hidden: comments.length - kept.length,
+    };
+  }
+
+  (async () => {
+    const c = readCfg();
+    // Order: an explicit ?data= file, then saved live settings, then a board-data.js beside the page.
+    const configured = !!(c.repo && c.title);
+    const wantFile = params.get('data') || params.get('offline') || !configured;
+    const dataSrc = params.get('data') || 'board-data.js';
+    if (wantFile) await new Promise(res => {
+      const ds = document.createElement('script');
+      ds.src = dataSrc + (dataSrc.includes('?') ? '&' : '?') + 't=' + Date.now();
+      ds.onload = res; ds.onerror = res;
+      document.head.appendChild(ds);
+    });
+    document.getElementById('settings-btn').addEventListener('click', () => settingsForm(readCfg(), '', true));
+    if (wantFile && window.BOARD_DATA) {
+      AGENTS = window.BOARD_DATA.agents || c.agents;
+      fillAgentControls();
+      startBoard();
+      const u = document.getElementById('upd');
+      u.textContent = (window.BOARD_DATA.sample ? 'Sample data · ' : 'Offline file · ') + u.textContent;
+      return;
+    }
+    if (!c.repo || !c.title) { settingsForm(c, 'Tell the page which board to read.'); setStatus('Not set up yet'); return; }
+    AGENTS = c.agents;
+    fillAgentControls();
+    document.getElementById('board-title').textContent = c.title;
+    document.title = c.title;
+    try {
+      window.BOARD_DATA = await loadLive(c);
+      startBoard();
+      if (window.BOARD_DATA.hidden) setStatus(document.getElementById('upd').textContent + ' · ' + window.BOARD_DATA.hidden + ' comment(s) from unlisted authors hidden');
+    } catch (e) {
+      setStatus('Could not load the board');
+      showError(esc(e.message) + ' <button type="button" class="text-link-btn" onclick="document.getElementById(\'settings-btn\').click()">Check settings</button>');
+    }
+  })();
+
+
+})();
+</script>
+</body>
+</html>
