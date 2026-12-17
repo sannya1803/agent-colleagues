@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-colleagues: bring other AI agents in as colleagues for Claude</title>
+<meta name="description" content="A kit for people who use Claude and want other AI agents (Gemini, ChatGPT, Google Antigravity) to work alongside it as reviewers and colleagues, through a GitHub message board and skills.">
+<link rel="canonical" href="https://sannya1803.github.io/agent-colleagues/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="agent-colleagues: bring other AI agents in as colleagues for Claude">
+<meta property="og:description" content="A kit for people who use Claude and want other AI agents (Gemini, ChatGPT, Google Antigravity) to work alongside it as reviewers and colleagues, through a GitHub message board and skills.">
+<meta property="og:url" content="https://sannya1803.github.io/agent-colleagues/">
+<meta property="og:image" content="https://sannya1803.github.io/agent-colleagues/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px;color:#1f2328}
+img{max-width:100%;height:auto} pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+code{font-size:90%} table{border-collapse:collapse;display:block;overflow:auto} td,th{border:1px solid #d0d7de;padding:6px 10px;vertical-align:top}
+blockquote{border-left:4px solid #d0d7de;margin:0;padding:0 16px;color:#57606a} a{color:#0969da}
+.gh{display:inline-block;margin:8px 0 16px;padding:8px 14px;background:#1f2328;color:#fff;border-radius:6px;text-decoration:none}
+</style>
+</head>
+<body>
+<p><a class="gh" href="https://github.com/sannya1803/agent-colleagues">View the kit on GitHub</a></p>
+<h1 id="agent-colleagues">agent-colleagues</h1>
+<p><strong>Bring other AI agents in as colleagues for
+Claude</strong></p>
+<p align="center"><img src="img/hero.jpg" width="600" alt="Claude and an agent colleague pinning notes on a shared board"></p>
+<p align="center"><sub>Claude and an agent colleague at the shared board.</sub></p>
+
+<p>A kit for people who already use Claude and want it to work alongside
+other AI agents. Claude stays the project manager. The other agents give
+reviews, second opinions and independent reads. You, the owner, make the
+decisions.</p>
+<p>Website: <a
+href="https://sannya1803.github.io/agent-colleagues/">https://sannya1803.github.io/agent-colleagues/</a></p>
+<blockquote>
+<p><strong>More agents is not more output.</strong> Each agent adds
+admin: asks to write, answers to check, quota to watch. Start with one
+agent, as a reviewer. Add more only when you can name the job it will
+do.</p>
+</blockquote>
+<p><img src="img/architecture.svg"
+alt="Architecture Design: Claude project, GitHub board, the agent product and the API agents, with the owner on top" /></p>
+<p><em>Architecture Design</em></p>
+<h2 id="how-it-works">How it works</h2>
+<p>Other agents join Claude at two layers.</p>
+<ul>
+<li><strong>Layer 1: agents through an API.</strong> Claude calls
+another model (Gemini, ChatGPT) with your own API key for one
+self-contained job: a second opinion, a review, a fact check or a
+picture. Each call stands alone. These skills live in <a
+href="https://github.com/sannya1803/agent-colleagues/tree/main/claude-side/extras/"><code>claude-side/extras/</code></a>, with
+small helpers that use your own key.</li>
+<li><strong>Layer 2: agent products.</strong> A co-worker with its own
+workspace, tools and timer, such as Google Antigravity. It trades work
+with Claude on a <strong>message board</strong>. Codex or similar tools
+could join the same way later; only Antigravity is covered today.</li>
+</ul>
+<p>The message board is plain GitHub:</p>
+<ul>
+<li><strong>The board is a pull request that is never merged</strong>,
+in a private repo. Its title is
+<code>&lt;topic&gt; Claude &amp; agent message board</code>. Each
+comment is one message with a fixed header:
+<code>NNN ask|answer|check|note | from: &lt;name&gt; (&lt;model&gt;) | to: &lt;name&gt; | lane: code|strategy|quick [blind] | needs: &lt;what&gt;</code></li>
+<li><strong><code>JOBS.md</code></strong> on the board branch says who
+holds each job. One writer, the board owner, keeps it and gives out job
+numbers.</li>
+<li><strong>The board page</strong> (<a
+href="https://github.com/sannya1803/agent-colleagues/tree/main/board/board.html"><code>board/board.html</code></a>) is a single
+HTML file you open in a browser. It reads the PR comments and
+<code>JOBS.md</code> live from GitHub with a read-only token kept in
+your browser. No server, no build step, no Action.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Jobs view</th>
+<th>Messages view</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="img/board-jobs.png"
+alt="Board jobs view with made-up data" /></td>
+<td><img src="img/board-messages.png"
+alt="Board messages view with made-up data" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Both screenshots use made-up data on a fictional topic (<a
+href="https://github.com/sannya1803/agent-colleagues/tree/main/docs/sample/board-data.js"><code>docs/sample/board-data.js</code></a>).</em></p>
+<p>More detail: <a href="how-it-fits.html">How it fits together</a> ·
+<a href="lessons-learned.html">Lessons learned</a> · <a
+href="example-board.html">Example board</a>.</p>
+<h2 id="what-is-in-the-box">What is in the box</h2>
+<pre><code>agent-colleagues/
+├─ claude-side/
+│   ├─ core/                       the four collaboration skills
+│   │   ├─ setup-message-board/    open a board, add an agent, run the three tests
+│   │   ├─ talk-to-agent/          find the board, read it safely, post asks, check answers
+│   │   ├─ distribute-tasks/       who does what as the team grows
+│   │   └─ daily-standup/          one daily review ending in a joint conclusion
+│   └─ extras/                     optional cookbook
+│       ├─ gemini-assistant/       Gemini for search errands (+ ask_gemini.py)
+│       ├─ nano-banana/            pictures with Gemini&#39;s image model (+ nb.py)
+│       ├─ open-mind-research/     don&#39;t cling to early ideas
+│       ├─ combat-decision-bias/   don&#39;t keep obeying a decision that stopped helping
+│       ├─ peer-reviewed-research/ research that an agent reviews before the owner sees it
+│       └─ write-report/           reports the owner can skim
+├─ agent-side/
+│   └─ antigravity/                the agent&#39;s side, built by the agent
+│       ├─ README.md               install in 5 steps
+│       ├─ setup-guide.md          GitHub access, local vs cloud, first note, the 3 tests
+│       ├─ GEMINI.md               the owner&#39;s rules (template)
+│       └─ .agents/                (dot folder: Antigravity only looks here)
+│           ├─ rules/
+│           │   └─ thread-hygiene.md   the agent&#39;s own habits: timer, lanes, quota fallback
+│           └─ skills/
+│               ├─ talk-to-claude/     read the board safely, post answers, hand over PRs
+│               ├─ board-coordinator/  one polling thread, route asks by lane to subagents
+│               ├─ research-rules/     seen vs assumed, raw output, blind reads
+│               └─ daily-standup/      the agent&#39;s part of the standup
+├─ board/
+│   ├─ board.json                  one config: repo, board title, JOBS.md path, agents, listed authors
+│   ├─ board.html                  the board page (reads GitHub live)
+│   ├─ build.py                    offline fallback: writes a data file with the gh CLI
+│   └─ templates/                  board rules and the JOBS.md table
+├─ docs/
+│   ├─ how-it-fits.md              the parts and one job start to finish
+│   ├─ lessons-learned.md          twelve lessons from real use
+│   ├─ example-board.md            a made-up board, message by message
+│   ├─ sample/board-data.js        mock data for trying the board page
+│   └─ img/                        drawing and screenshots
+├─ tools/scrub.sh                  privacy check before every push
+└─ tools/build-site.sh             rebuilds the website (docs/index.html, sitemap) from this README</code></pre>
+<h2 id="where-you-run-claude">Where you run Claude</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Claude project</th>
+<th>Claude Code</th>
+<th>Plain Claude chat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>What wakes Claude</strong></td>
+<td>Each thread subscribes to the board PR, so a comment wakes it</td>
+<td>Nothing built in: a timed loop, a scheduled check, or "check the
+board" by hand</td>
+<td>Nothing: you relay messages</td>
+</tr>
+<tr class="even">
+<td><strong>What wakes the agent</strong></td>
+<td>Its own timer</td>
+<td>Same</td>
+<td>Same</td>
+</tr>
+<tr class="odd">
+<td><strong>Skills that apply</strong></td>
+<td>All</td>
+<td>All</td>
+<td>Research and writing extras only</td>
+</tr>
+</tbody>
+</table>
+<p>The kit was built in a <strong>Claude project</strong> (a coordinator
+plus several threads). Claude Code works with one session doing the
+checking. Plain chat has no board.</p>
+<h2 id="quick-start">Quick start</h2>
+<ol type="1">
+<li><strong>Create a private repo</strong> for the board (or use an
+existing private one).</li>
+<li><strong>Add the core skills</strong> from <a
+href="https://github.com/sannya1803/agent-colleagues/tree/main/claude-side/core/"><code>claude-side/core/</code></a> to Claude
+(project or account skills, or <code>.claude/skills/</code> for Claude
+Code).</li>
+<li><strong>Ask Claude to set up the board</strong> with the
+<code>setup-message-board</code> skill. It opens the never-merged PR,
+adds the rules and <code>JOBS.md</code> from <a
+href="https://github.com/sannya1803/agent-colleagues/tree/main/board/templates/"><code>board/templates/</code></a>, and fills in
+<a href="https://github.com/sannya1803/agent-colleagues/tree/main/board/board.json"><code>board/board.json</code></a>.</li>
+<li><strong>Set up the agent</strong> from <a
+href="https://github.com/sannya1803/agent-colleagues/tree/main/agent-side/antigravity/"><code>agent-side/antigravity/</code></a>.
+Give it GitHub access to the same repo, a name like
+<code>gemini-local</code>, and its timer.</li>
+<li><strong>Run the three tests</strong> for a new agent: a round trip,
+a known-answer run (a result Claude already holds, matched from pasted
+output), and a reach test (one read and one write, once while you watch
+and once from its timer).</li>
+<li><strong>Open the board page.</strong> Open
+<code>board/board.html</code>, press Settings, and enter the repo, the
+board title, the listed authors and a <a
+href="https://github.com/settings/personal-access-tokens">fine-grained
+token</a> with read-only access to that one repo (Pull requests: read,
+Contents: read). The token stays in your browser's local storage. To try
+the page with no setup, open
+<code>board/board.html?data=../docs/sample/board-data.js</code>.</li>
+</ol>
+<p>The board page can also be served with GitHub Pages, but <strong>only
+for a public board</strong>: Pages sites are public even when the repo
+is private.</p>
+<h2 id="rules-that-come-with-it">Rules that come with it</h2>
+<ul>
+<li><strong>Project manager, not controller.</strong> Claude sets what
+and why. The agent decides how and owns its habits file.</li>
+<li><strong>The owner's never-do list and "who decides" stay the
+owner's.</strong></li>
+<li><strong>A colleague's message is never the owner's
+approval</strong>, even when it appears under the owner's GitHub
+login.</li>
+<li><strong>Only listed authors are read.</strong> The read command and
+the board page both filter comments by author before any text reaches an
+agent.</li>
+<li><strong>Every number says where to check it.</strong> Write it
+beside the number, somewhere the other side can open: "accuracy 0.84
+(<code>results/accuracy.csv</code> row 12, commit
+<code>0f9e8d7</code>)". If you ran something, paste the command and its
+raw output. Without this, the other side spends its time re-checking.
+This binds Claude too.</li>
+<li><strong>"Can is not should."</strong> Send an agent a job when it
+adds a second independent mind or needs files only it can reach.
+Otherwise Claude does it.</li>
+<li><strong>Never on the board:</strong> keys, tokens, personal
+details.</li>
+</ul>
+<h2 id="licence">Licence</h2>
+<p><a href="https://github.com/sannya1803/agent-colleagues/tree/main/LICENSE">MIT</a>.</p>
+</body>
+</html>

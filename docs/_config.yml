@@ -1,0 +1,11 @@
+title: agent-colleagues
+description: Bring other AI agents in as colleagues for Claude. A kit of skills and a GitHub message board for Claude plus Gemini, ChatGPT and Google Antigravity.
+url: https://sannya1803.github.io
+baseurl: /agent-colleagues
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-seo-tag
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+exclude:
+  - sample
