@@ -115,4 +115,4 @@ The board page can also be served with GitHub Pages, but **only for a public boa
 
 ## Licence
 
-[MIT](LICENSE).
+[CC BY-NC 4.0](LICENSE): free to use, share and change for non-commercial purposes, with credit. Versions published under MIT before 23 December 2026 stay under MIT.
